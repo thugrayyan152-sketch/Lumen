@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   LUMEN — Design System (brandkit + ckm-design-system)
+   Dark premium theme · single accent · fluid type scale · 4pt spacing
+   ===================================================================== */
+
+@theme {
+  /* ---- Color palette (original) ---- */
+  --color-ink-950: #08090b;   /* page canvas */
+  --color-ink-900: #0c0e11;   /* raised surface */
+  --color-ink-800: #14171c;   /* card */
+  --color-ink-700: #1d2127;   /* card hover / borders */
+  --color-ink-600: #2a2f37;
+  --color-mist-400: #8b929e;  /* muted text */
+  --color-mist-300: #b6bcc6;  /* secondary text */
+  --color-mist-100: #eef1f5;  /* primary text */
+  --color-paper: #f5f6f8;
+
+  /* Accent — refined electric lime */
+  --color-accent: #c6f24e;
+  --color-accent-soft: #d8f783;
+  --color-accent-deep: #9bc52f;
+  --color-accent-glow: rgba(198, 242, 78, 0.35);
+
+  /* ---- Type ---- */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-display), var(--font-sans);
+
+  /* ---- Fluid type scale (1.25 minor-third, clamped) ---- */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
+  --text-3xl: clamp(2.25rem, 1.9rem + 1.8vw, 3.25rem);
+  --text-4xl: clamp(3rem, 2.3rem + 3.4vw, 5rem);
+  --text-5xl: clamp(3.75rem, 2.6rem + 5.6vw, 7.5rem);
+
+  /* ---- Radii ---- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* ---- Easing ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ---------------------------------------------------------------- base */
+* {
+  border-color: var(--color-ink-700);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- a11y */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -100%;
+  z-index: 200;
+  background: var(--color-accent);
+  color: var(--color-ink-950);
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: top 0.2s var(--ease-out-expo);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink-950);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink-950); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-700);
+  border-radius: 999px;
+  border: 2px solid var(--color-ink-950);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-600); }
+
+/* ---------------------------------------------------------- utilities */
+@utility container-px {
+  padding-inline: clamp(1.25rem, 5vw, 6rem);
+}
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-mist-100) 30%,
+    var(--color-mist-400) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline grid lines */
+.hairline {
+  background-image: linear-gradient(
+    to right,
+    var(--color-ink-700) 1px,
+    transparent 1px
+  );
+}
+
+/* Reveal primitives — GPU-friendly (opacity + transform only) */
+.will-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: transform, opacity;
+}
+.reveal-clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.reveal-clip > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  will-change: transform;
+}
+
+/* Noise overlay (cheap, no GIF) */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Marquee (CSS-only, transform-based) */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee 28s linear infinite;
+}
+
+/* ---------------------------------------------------- new FX utilities */
+
+/* Full-page DARK, CLEAR 3-color gradient that travels SIDE TO SIDE.
+   The colors physically swap ends: what's on the left moves to the right
+   and the right color moves to the left, then back — a clear lateral flow.
+   Kept dark so foreground text stays high-contrast. */
+@keyframes bg-travel {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.bg-flow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      #05140f 0%,    /* deep teal-green */
+      #0a0b10 22%,
+      #14210a 42%,   /* dark olive-lime */
+      #0a0b10 62%,
+      #0d1a22 82%,   /* deep ocean blue-teal */
+      #05140f 100%
+    );
+  background-size: 280% 100%;
+  will-change: background-position;
+  animation: bg-travel 18s linear infinite;
+}
+/* A second, slower offset layer for depth + clearer "swap" reading */
+.bg-flow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+  mix-blend-mode: screen;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(54, 168, 138, 0.18) 18%,
+      transparent 38%,
+      rgba(198, 242, 78, 0.16) 55%,
+      transparent 72%,
+      rgba(64, 132, 200, 0.16) 90%,
+      transparent 100%
+    );
+  background-size: 220% 100%;
+  will-change: background-position;
+  animation: bg-travel 26s linear infinite reverse;
+}
+
+/* Interactive mouse flow-field canvas (spirals follow the cursor) */
+.flow-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Animated aurora gradient (transform-only, cheap) */
+@keyframes aurora {
+  0%   { transform: translate3d(-8%, -4%, 0) rotate(0deg) scale(1.1); }
+  50%  { transform: translate3d(8%, 6%, 0) rotate(8deg) scale(1.25); }
+  100% { transform: translate3d(-8%, -4%, 0) rotate(0deg) scale(1.1); }
+}
+.aurora {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.5;
+  will-change: transform;
+  animation: aurora 18s ease-in-out infinite;
+}
+
+/* Conic spinning glow ring behind hero accent */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-ring {
+  will-change: transform;
+  animation: spin-slow 26s linear infinite;
+}
+
+/* Custom cursor */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  pointer-events: none;
+  border-radius: 999px;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
+}
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--color-accent);
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--color-accent);
+  transition: width 0.25s var(--ease-out-expo),
+    height 0.25s var(--ease-out-expo),
+    background-color 0.25s var(--ease-out-expo),
+    opacity 0.25s ease;
+}
+.cursor-ring.is-hover {
+  width: 64px;
+  height: 64px;
+  background: var(--color-accent-glow);
+}
+.cursor-ring.is-press {
+  width: 30px;
+  height: 30px;
+  background: var(--color-accent-glow);
+}
+
+/* Card 3D tilt wrapper */
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(198, 242, 78, 0.18),
+    transparent 60%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* Shine sweep on buttons/cards */
+@keyframes shine {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  100% { transform: translateX(230%) skewX(-18deg); }
+}
+
+/* Per-word/char split reveal */
+.split-line {
+  display: block;
+  overflow: hidden;
+}
+.split-word {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+  will-change: transform;
+}
+
+/* Gradient underline link */
+.fx-link {
+  position: relative;
+}
+.fx-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.fx-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Reduced motion: kill everything that moves */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .will-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-clip > span { transform: none !important; }
+  .marquee-track { animation: none !important; }
+  .aurora,
+  .spin-ring { animation: none !important; }
+  .bg-flow,
+  .bg-flow::before { animation: none !important; }
+  .flow-canvas { display: none !important; }
+  .split-word { transform: none !important; }
+  .cursor-dot,
+  .cursor-ring { display: none !important; }
+}
